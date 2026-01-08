@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Pro | Modern Scanner</title>
+
+  <!-- Preconnect to Google Fonts for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Import 'Outfit' Font Family -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- 
+      Background Animation Container
+      The .blob elements are styled in CSS to float in the background
+    -->
+  <div class="background-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Main Application Wrapper -->
+  <main class="app-container">
+
+    <!-- Header Section: Title and Tagline -->
+    <header class="app-header">
+      <h1><i class="fa-solid fa-qrcode"></i> QR Pro</h1>
+      <p>Scan. Copy. Save.</p>
+    </header>
+
+    <!-- Scanner Section: Camera view and Controls -->
+    <section class="scanner-section">
+      <div class="scanner-wrapper">
+        <!-- HTML5-QR Code library renders video stream here -->
+        <div id="reader"></div>
+
+        <!-- Overlay with the animated scan line -->
+        <div class="scanner-overlay">
+          <div class="scan-line"></div>
+        </div>
+      </div>
+
+      <!-- Control Buttons -->
+      <div class="controls">
+        <!-- Toggle Scan (Start/Stop) Button -->
+        <button id="btn-scan-toggle" class="btn btn-primary">
+          <i class="fa-solid fa-camera"></i> Start Scan
+        </button>
+
+        <!-- File Upload Wrapper -->
+        <div class="file-input-wrapper">
+          <!-- Visual button for file upload -->
+          <button class="btn btn-secondary">
+            <i class="fa-solid fa-image"></i> Upload Image
+          </button>
+          <!-- Hidden file input that overlays the button -->
+          <input type="file" id="qr-input-file" accept="image/*">
+        </div>
+      </div>
+    </section>
+
+    <!-- Result Section: Displays the scanned content -->
+    <section class="result-section" id="result-section">
+      <div class="result-card glass-panel">
+        <div class="result-header">
+          <span>Detected QR Code</span>
+          <span class="badge">Success</span>
+        </div>
+
+        <div class="result-content">
+          <p id="result-text">Scanning...</p>
+        </div>
+
+        <div class="result-actions">
+          <!-- Copy to Clipboard Button -->
+          <button class="btn-icon" id="btn-copy" title="Copy Text">
+            <i class="fa-regular fa-copy"></i>
+          </button>
+
+          <!-- Open URL Button (Disabled by default) -->
+          <button class="btn-icon" id="btn-open" title="Open Link" disabled>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- History Section: List of previous scans -->
+    <section class="history-section glass-panel">
+      <div class="section-header">
+        <h2>History</h2>
+        <button id="btn-clear-history" class="btn-text">Clear</button>
+      </div>
+
+      <!-- Dynamic History List -->
+      <ul id="history-list" class="history-list">
+        <!-- History items will be injected here via JavaScript -->
+        <li class="empty-state">No scan history yet</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- QR Scanner Library (dependency) -->
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+
+  <!-- Application Logic -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
